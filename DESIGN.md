@@ -34,9 +34,10 @@ Hackathon: Concordium Trusted Agents Hackathon (Encode Club). Testnet only.
 | --- | --- | --- |
 | Policy contract | `contract/` (Rust, concordium-std) | Holds CCD, enforces the policy, logs payments |
 | Agent CLI | `cli/` (Node, @concordium/web-sdk) | Proposes payments, submits them only through the contract |
+| Registry | Agent Registry MCP service | Builds the CIS-8004 register and setAgentURI parameters we sign |
 | Owner CLI | same package | Deploys, funds, sets and changes the policy |
 | Check | same package | Reads badge, owner credential and policy for any agent |
-| Live page | `site/` (static) | Policy, every attempt, allowed or refused, with CCDScan links |
+| Live page | `docs/` (static, GitHub Pages) | Policy, every attempt, allowed or refused, with CCDScan links |
 
 ## Contract rules in one paragraph
 
@@ -50,7 +51,7 @@ owner may change the policy, pause, or withdraw. Purpose is capped at 128 bytes.
 
 - `PREREGISTRATION.md` lists every acceptance check and its pass line before any testnet run.
   Its SHA-256 is recorded in `docs/EVIDENCE.md`. Later changes are new versions, never edits.
-- Every transaction claimed in the docs has a CCDScan testnet link and is in `site/data/`.
+- Every transaction claimed in the docs has a CCDScan testnet link and is in `docs/data/` or `deploy/`.
 - Refusals are shown at the same size as accepted payments.
 - Anything not tested on chain is labelled shadow/untested.
 - Testnet only. The CLI refuses any network other than testnet. No real money is spent.
@@ -75,3 +76,9 @@ Technical-report feel: plain paper, ink, hairlines, numbers in tables, figures w
 
 - Project and CLI: `trustline`. Contract: `trustline_policy`.
 - Accounts: `owner`, `agent`, `vendor` (an allowlisted recipient), `stranger` (not allowlisted).
+
+## Changes after the first draft
+
+- The live page lives in `docs/` because GitHub Pages serves only `/` or `/docs`.
+- Chain access goes through the testnet wallet-proxy and CCDScan over HTTPS, because the
+  public gRPC port 20000 is blocked on the build machine's network.

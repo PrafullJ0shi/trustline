@@ -1,0 +1,13 @@
+✔ account address round-trips through 32 raw bytes (1.174759ms)
+✔ policy encodes and decodes (0.905885ms)
+✔ pay parameter layout: address, u64 amount, length-prefixed purpose (0.298054ms)
+✔ Paid event decodes (0.304243ms)
+✔ reject codes map to names in declaration order (0.104449ms)
+✔ allowed payment (0.692858ms)
+✔ rules in contract order (0.182376ms)
+✔ daily total resets on a new UTC day (0.091998ms)
+✔ replay rebuilds state from events (0.253699ms)
+✔ testnet only (0.871234ms)
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0

@@ -1,0 +1,14 @@
+Unit test result: ok
+test expiry_stops_the_agent ... ok
+test allowed_payment_moves_funds_and_logs ... ok
+test only_owner_changes_policy_or_withdraws ... ok
+test insufficient_funds_and_zero_amount ... ok
+test pause_and_resume ... ok
+test daily_cap_and_reset_next_day ... ok
+test only_the_agent_can_pay ... ok
+test invalid_policy_is_refused ... ok
+test per_payment_cap ... ok
+test purpose_is_capped ... ok
+test recipient_must_be_allowlisted ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+All tests passed
