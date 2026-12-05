@@ -50,3 +50,20 @@ export const txUrl = (hash) => `${CCDSCAN}/?dcount=1&dentity=transaction&dhash=$
 export const accountUrl = (addr) => `${CCDSCAN}/?dcount=1&dentity=account&daddress=${addr}`;
 export const contractUrl = (index, sub = 0) =>
   `${CCDSCAN}/?dcount=1&dentity=contract&dcontractAddressIndex=${index}&dcontractAddressSubIndex=${sub}`;
+
+export const CCDSCAN_API = 'https://api-ccdscan-fungy.testnet.concordium.com/api/graphql';
+export async function ccdscan(query) {
+  const res = await fetch(CCDSCAN_API, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query }),
+  });
+  const j = await res.json();
+  if (j.errors) throw new Error(`ccdscan: ${j.errors[0].message}`);
+  return j.data;
+}
+
+export async function contractSnapshot(index) {
+  const d = await ccdscan(`{ contract(contractAddressIndex: ${index}, contractAddressSubIndex: 0) {
+    creator { asString } snapshot { amount contractName moduleReference }
+    contractEvents(skip: 0, take: 1) { totalCount } contractRejectEvents(skip: 0, take: 1) { totalCount } } }`);
+  return d.contract;
+}
