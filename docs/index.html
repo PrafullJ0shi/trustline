@@ -1,1 +1,76 @@
-<!doctype html><meta charset="utf-8"><title>trustline</title><p>trustline live page is being built. <a href="agent-card.json">Agent Card</a></p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trustline: spending limits for an AI agent, enforced on Concordium</title>
+<meta name="description" content="An AI agent that can only pay through an owner-set policy contract on Concordium testnet. Per-payment cap, daily cap, allowlist, expiry and pause, enforced on chain, with every refusal visible.">
+<meta property="og:title" content="trustline">
+<meta property="og:description" content="Spending limits for an AI agent, enforced by a smart contract on Concordium testnet.">
+<meta property="og:image" content="https://prafullj0shi.github.io/trustline/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="mark">
+<h1>trustline</h1>
+<p class="lede">An AI agent that can only spend through limits its owner sets. A smart contract on Concordium testnet enforces them, and anyone who deals with the agent can read them.</p>
+</header>
+<div class="links">
+<a href="https://github.com/PrafullJ0shi/trustline">source</a>
+<a href="https://testnet.ccdscan.io/?dcount=1&dentity=contract&dcontractAddressIndex=13262&dcontractAddressSubIndex=0">contract &lt;13262,0&gt;</a>
+<a href="https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9YNvJ2ZBoVtrc28XGZ">badge check</a>
+<a href="agent-card.json">agent card</a>
+<a href="https://github.com/PrafullJ0shi/trustline/blob/main/docs/EVIDENCE.md">evidence</a>
+</div>
+
+<div class="facts" id="facts">
+<div><b>5 CCD</b><span>per payment</span></div>
+<div><b>8 CCD</b><span>per day</span></div>
+<div><b>1</b><span>allowlisted vendor</span></div>
+<div><b id="f-paid">3</b><span>payments made</span></div>
+<div><b id="f-ref">7</b><span>calls refused on chain</span></div>
+</div>
+
+<h2>The policy</h2>
+<p>The owner deployed the contract, funded it with 20 CCD and named one agent account. The agent holds no spending money. Its only way to pay is to call <code>trustline_policy.pay</code>, and the contract checks these rules in this order:</p>
+<div class="scroll"><table>
+<thead><tr><th>Rule</th><th>Value now</th><th>Refusal code</th></tr></thead>
+<tbody id="policy">
+<tr><td>Caller is the agent account</td><td class="m" id="p-agent">4UrFWy4p…TkRi</td><td class="m">-2 NotAgent</td></tr>
+<tr><td>Owner has not paused the agent</td><td class="m" id="p-paused">running</td><td class="m">-3 Paused</td></tr>
+<tr><td>Policy has not expired</td><td class="m" id="p-exp">2027-01-31 00:00 UTC</td><td class="m">-4 Expired</td></tr>
+<tr><td>Recipient is on the allowlist</td><td class="m" id="p-allow">4JZsRMuZ…m1jr (vendor)</td><td class="m">-5 RecipientNotAllowed</td></tr>
+<tr><td>Amount within the per-payment cap</td><td class="m" id="p-cap">5 CCD</td><td class="m">-6 OverPaymentCap</td></tr>
+<tr><td>Today's total within the daily cap (UTC day)</td><td class="m" id="p-day">8 CCD</td><td class="m">-7 OverDailyCap</td></tr>
+</tbody></table></div>
+<p class="caption" id="p-src">Values from the preregistered run. The page refreshes them from the chain's event log when it loads.</p>
+
+<h2>What the agent tried</h2>
+<p>The preregistered run (<a href="https://github.com/PrafullJ0shi/trustline/blob/main/PREREGISTRATION.md">PREREGISTRATION.md</a>, SHA-256 <code>d5b2e5d9…fc48</code>, committed before the run). Before each call the agent wrote down what it expected from its own copy of the rules, then sent the transaction anyway, so each refusal below is a real rejected transaction on chain, not a client-side skip.</p>
+<div class="scroll"><table>
+<thead><tr><th>Row</th><th>Signer</th><th>Request</th><th>Agent predicted</th><th>Chain</th><th>Transaction</th></tr></thead>
+<tbody id="attempts"><tr><td colspan="6">Loading data/run-v1.json</td></tr></tbody>
+</table></div>
+<p class="caption" id="a-sum"></p>
+
+<h2>What a counterparty sees</h2>
+<p>A vendor or another agent can check, from the badge alone, that the agent is registered to an identity-backed Concordium account, which contract limits it, and how often that contract has refused it. <code>trustline check JyP9YNvJ2ZBoVtrc28XGZ</code> does this; the block below runs the same reads from your browser.</p>
+<div class="live" id="live">Reading the Agent Registry and CCDScan…</div>
+
+<figure>
+<img src="assets/architecture.png" alt="Owner funds the policy contract and mints the agent badge; the agent can only send pay requests to the contract; the contract pays the allowlisted vendor; a counterparty checks the badge and reads the contract log.">
+<figcaption class="caption">Figure 1. Who signs what, and who checks. Only the contract moves the owner's funds.</figcaption>
+</figure>
+
+<h2>Not tested yet</h2>
+<p>Labelled shadow/untested in the repository: x402 payments out of the policy contract; zero-knowledge proofs about the owner (for example age or residence) attached to the badge; a policy change crossing a UTC day boundary on chain (covered by the local simulator only); anything on mainnet. All four accounts in the demo come from one test identity with fictional attributes.</p>
+
+<footer>Concordium testnet only. No real funds. Built by Prafull Joshi with AI-assisted coding. Source under the MIT licence.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

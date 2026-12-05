@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>trustline architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE}.wrap{overflow-x:auto}svg{display:block;min-width:1160px}
+.n{font:600 16px 'IBM Plex Sans',sans-serif;fill:#1A1C1E}.s{font:400 12px 'IBM Plex Mono',monospace;fill:#5B6066}
+.l{font:500 12px 'IBM Plex Mono',monospace;fill:#5B6066;letter-spacing:.04em}.la{font:500 12px 'IBM Plex Mono',monospace;fill:#1F4E8C;letter-spacing:.04em}
+.t{font:500 28px 'Source Serif 4',serif;fill:#1A1C1E}.e{font:500 12px 'IBM Plex Sans',sans-serif;fill:#5B6066;letter-spacing:.12em}
+</style></head><body><div class="wrap">
+<svg viewBox="0 0 1160 640" width="1160" height="640" role="img" aria-labelledby="architecture-title architecture-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="architecture-title">trustline: who signs what, and who checks</title>
+<desc id="architecture-desc">The owner funds a policy contract and registers the agent in the Agent Registry; the agent can only ask the contract to pay; the contract pays allowlisted vendors within the caps; a counterparty checks the badge and reads the contract's log.</desc>
+<defs>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6066"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F4E8C"/></marker>
+</defs>
+<rect width="1160" height="640" fill="#F6F4EE"/>
+<text class="t" x="40" y="44">Who signs what, and who checks</text>
+<!-- container -->
+<rect x="412" y="84" width="336" height="348" rx="6" fill="none" stroke="#5B6066" stroke-width="1" stroke-dasharray="4,3"/>
+<text class="e" x="428" y="104">CONCORDIUM TESTNET</text>
+<!-- arrows (drawn before nodes) -->
+<line x1="280" y1="140" x2="436" y2="140" stroke="#5B6066" stroke-width="1.5" marker-end="url(#a1)"/>
+<path d="M280 184 L372 184 Q380 184 380 192 L380 320 Q380 328 388 328 L436 328" fill="none" stroke="#5B6066" stroke-width="1.5" marker-end="url(#a1)"/>
+<line x1="280" y1="372" x2="436" y2="372" stroke="#1F4E8C" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="720" y1="356" x2="836" y2="356" stroke="#1F4E8C" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="720" y1="156" x2="836" y2="156" stroke="#5B6066" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#a1)"/>
+<path d="M840 524 L588 524 Q580 524 580 516 L580 420" fill="none" stroke="#5B6066" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#a1)"/>
+<path d="M1080 524 L1104 524 Q1112 524 1112 516 L1112 164 Q1112 156 1104 156 L1084 156" fill="none" stroke="#5B6066" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#a1)"/>
+<!-- labels -->
+<rect x="306" y="108" width="104" height="20" fill="#F6F4EE"/><text class="l" x="358" y="122" text-anchor="middle">MINT BADGE</text>
+<rect x="296" y="228" width="76" height="20" fill="#F6F4EE"/><text class="l" x="334" y="242" text-anchor="middle">POLICY</text>
+<rect x="296" y="252" width="76" height="20" fill="#F6F4EE"/><text class="l" x="334" y="266" text-anchor="middle">+ CCD</text>
+<rect x="300" y="384" width="112" height="20" fill="#F6F4EE"/><text class="la" x="356" y="398" text-anchor="middle">PAY REQUEST</text>
+<rect x="728" y="324" width="104" height="20" fill="#F6F4EE"/><text class="la" x="780" y="338" text-anchor="middle">ONLY IF OK</text>
+<rect x="728" y="124" width="104" height="20" fill="#F6F4EE"/><text class="l" x="780" y="138" text-anchor="middle">SHA-256 PIN</text>
+<rect x="640" y="536" width="88" height="20" fill="#F6F4EE"/><text class="l" x="684" y="550" text-anchor="middle">READ LOG</text>
+<rect x="1004" y="244" width="96" height="20" fill="#F6F4EE"/><text class="l" x="1052" y="258" text-anchor="middle">CHECK BADGE</text>
+<!-- nodes -->
+<rect x="40" y="112" width="240" height="96" rx="6" fill="#FFFFFF" stroke="#1A1C1E"/>
+<text class="n" x="60" y="148">Owner</text><text class="s" x="60" y="172">identity-backed account</text><text class="s" x="60" y="190">sets limits, can pause</text>
+<rect x="40" y="328" width="240" height="88" rx="6" fill="#FFFFFF" stroke="#1A1C1E"/>
+<text class="n" x="60" y="364">Agent</text><text class="s" x="60" y="388">trustline CLI, own key</text>
+<rect x="440" y="112" width="280" height="88" rx="6" fill="#FFFFFF" stroke="#1A1C1E"/>
+<text class="n" x="460" y="148">Agent Registry</text><text class="s" x="460" y="172">CIS-8004 &lt;12802,0&gt; token 1774</text>
+<rect x="440" y="304" width="280" height="112" rx="6" fill="#EAF0F8" stroke="#1F4E8C" stroke-width="1.5"/>
+<text class="n" x="460" y="340">Policy contract</text><text class="s" x="460" y="364">trustline_policy &lt;13262,0&gt;</text><text class="s" x="460" y="382">caps, allowlist, expiry, pause</text><text class="s" x="460" y="400">refusals are rejected txs</text>
+<rect x="840" y="112" width="240" height="88" rx="6" fill="#F6F4EE" stroke="#5B6066" stroke-dasharray="4,3"/>
+<text class="n" x="860" y="148">Agent Card</text><text class="s" x="860" y="172">GitHub Pages, names policy</text>
+<rect x="840" y="312" width="240" height="88" rx="6" fill="#FFFFFF" stroke="#1A1C1E"/>
+<text class="n" x="860" y="348">Vendor</text><text class="s" x="860" y="372">allowlisted account</text>
+<rect x="840" y="480" width="240" height="88" rx="6" fill="#F6F4EE" stroke="#5B6066" stroke-dasharray="4,3"/>
+<text class="n" x="860" y="516">Counterparty</text><text class="s" x="860" y="540">trustline check &lt;badge&gt;</text>
+<!-- legend -->
+<line x1="40" y1="592" x2="1120" y2="592" stroke="#D5D2C8"/>
+<rect x="40" y="606" width="16" height="12" rx="2" fill="#FFFFFF" stroke="#1A1C1E"/><text class="s" x="64" y="616">account or contract</text>
+<rect x="240" y="606" width="16" height="12" rx="2" fill="#F6F4EE" stroke="#5B6066" stroke-dasharray="4,3"/><text class="s" x="264" y="616">off chain</text>
+<rect x="400" y="606" width="16" height="12" rx="2" fill="#EAF0F8" stroke="#1F4E8C"/><text class="s" x="424" y="616">where the limits are enforced</text>
+<line x1="680" y1="612" x2="712" y2="612" stroke="#1F4E8C" stroke-width="2"/><text class="s" x="720" y="616">money path</text>
+<line x1="840" y1="612" x2="872" y2="612" stroke="#5B6066" stroke-dasharray="5,4"/><text class="s" x="880" y="616">read or hash, no funds move</text>
+</svg></div></body></html>

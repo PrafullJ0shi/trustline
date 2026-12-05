@@ -18,5 +18,8 @@
       "owner_account",
       "notes"
     ]
-  }
+  },
+  "pinTx": "76a8b8600feaed49e55dbdbc6ddcabab8b2ef3e19f03eafda6231578c6618f36",
+  "pinOutcome": "success",
+  "cardSha256": "30d4ab3eda22148f57573d63a7fdcbb848056a801c6aa3de16f632fc611671e8"
 }

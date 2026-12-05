@@ -1,0 +1,24 @@
+{
+  "badge": "JyP9YNvJ2ZBoVtrc28XGZ",
+  "badgeValid": true,
+  "owner": "3EP8XPnh3XuiYyLDoz1rYy52QbfZt9AMABPo1Dx9kTGVCSeGNi",
+  "policyContract": {
+    "index": 13262,
+    "url": "https://testnet.ccdscan.io/?dcount=1&dentity=contract&dcontractAddressIndex=13262&dcontractAddressSubIndex=0"
+  },
+  "registryPointsToSameContract": true,
+  "policyCreatedByBadgeOwner": true,
+  "limits": {
+    "agent": "4UrFWy4p23AmsRgpmnXRDf2LKz2RWFqXNFjqWgDwrfu7quTkRi",
+    "perPaymentCapCCD": "5",
+    "dailyCapCCD": "8",
+    "expires": "2027-01-31T00:00:00.000Z",
+    "allowlist": [
+      "4JZsRMuZx3JrLmLWfDckfcybv8XP495yRfLv5PyDvxG1t5m1jr"
+    ],
+    "paused": false
+  },
+  "balanceCCD": "14",
+  "paymentsMade": 3,
+  "callsRefusedOnChain": 7
+}
