@@ -1,0 +1,152 @@
+{
+ "foot": "github.com/PrafullJ0shi/trustline  \u00b7  Concordium testnet  \u00b7  built with AI-assisted coding",
+ "slides": [
+  {
+   "title": "trustline",
+   "body": "Spending limits for an AI agent, enforced by a smart contract on Concordium testnet.",
+   "body_size": 40,
+   "captions": [
+    [
+     "An AI agent that can only spend within limits its owner sets.",
+     7
+    ],
+    [
+     "The limits live in a Concordium smart contract, not in the agent's prompt.",
+     7
+    ]
+   ]
+  },
+  {
+   "title": "The problem",
+   "body": "Agents already pay for APIs, data and bookings. A bad prompt or a bug can make one overspend, and the service on the other side cannot tell who stands behind the agent or what it is allowed to spend.",
+   "captions": [
+    [
+     "A spending rule inside the agent is only as strong as the agent.",
+     8
+    ],
+    [
+     "trustline moves the rule to the chain, where the agent cannot change it.",
+     8
+    ]
+   ]
+  },
+  {
+   "title": "How it works",
+   "image": "/workspace/hackathons/trustline/docs/assets/architecture.png",
+   "max_h": 640,
+   "captions": [
+    [
+     "The owner funds a policy contract and names one agent account.",
+     7
+    ],
+    [
+     "The agent holds no spending money. Its only way to pay is to ask the contract.",
+     7
+    ],
+    [
+     "The owner also registers the agent in Concordium's Agent Registry, so it carries a badge.",
+     7
+    ]
+   ]
+  },
+  {
+   "title": "The policy",
+   "image": "/workspace/contests/videos/trustline-frames/policy.png",
+   "max_h": 560,
+   "captions": [
+    [
+     "Six rules, checked in this order. The first one that fails is the reason for the refusal.",
+     8
+    ],
+    [
+     "Here: 5 CCD per payment, 8 CCD per day, one allowlisted vendor, expiry at the end of January.",
+     9
+    ]
+   ]
+  },
+  {
+   "title": "What the agent tried",
+   "image": "/workspace/contests/videos/trustline-frames/attempts-big.png",
+   "max_h": 640,
+   "captions": [
+    [
+     "Fourteen calls, written down in a preregistration file before the run, hash-locked.",
+     8
+    ],
+    [
+     "Before each call the agent predicted the outcome, then sent the transaction anyway.",
+     8
+    ],
+    [
+     "Three payments went through. Seven calls were refused by the contract.",
+     7
+    ],
+    [
+     "The agent's prediction matched the chain on 10 of 10. The contract went from 20 to 14 CCD.",
+     8
+    ]
+   ]
+  },
+  {
+   "title": "Refused on chain, not in the client",
+   "image": "/workspace/contests/videos/trustline-frames/ccdscan-r1-crop.png",
+   "max_h": 460,
+   "captions": [
+    [
+     "A refusal is a real rejected transaction. CCDScan shows the contract and the reason code.",
+     8
+    ],
+    [
+     "Code -5: the recipient was not on the allowlist. The refused call still cost the agent a fee.",
+     8
+    ]
+   ]
+  },
+  {
+   "title": "What a counterparty sees",
+   "cmd": "trustline check JyP9YNvJ2ZBoVtrc28XGZ",
+   "output": "badge valid                  true\nowner account                3EP8XPnh3XuiYyLDoz1rYy52QbfZt9AMABPo1Dx9kTGVCSeGNi\npolicy contract              <13262,0>\nregistry points to it        true\ncreated by the badge owner   true\nper payment / per day        5 CCD / 8 CCD\nexpires                      2027-01-31 00:00 UTC\nallowlist                    1 account, paused: false\nbalance                      14 CCD\npayments made / refused      3 / 7",
+   "mono_size": 24,
+   "captions": [
+    [
+     "A vendor or another agent checks the badge before it deals with the agent.",
+     7
+    ],
+    [
+     "Badge valid, owner account, the policy contract, its limits, and how often it refused the agent.",
+     9
+    ],
+    [
+     "The policy contract was created by the same account that owns the badge.",
+     7
+    ]
+   ]
+  },
+  {
+   "title": "Not tested yet, and the path to mainnet",
+   "body": "Shadow/untested: x402 payments through the contract, stablecoin limits, zero-knowledge proofs about the owner, a UTC day rollover on chain. All demo accounts come from one test identity.<br><br>Next: verifiable build, review, mainnet Agent Registry, then x402 and sponsored fees.",
+   "body_size": 30,
+   "captions": [
+    [
+     "What is not tested is labelled as such in the repository.",
+     7
+    ],
+    [
+     "The contract is about 250 lines with no admin key beyond the owner, which keeps a review small.",
+     8
+    ]
+   ]
+  },
+  {
+   "title": "Links",
+   "body": "Source: github.com/PrafullJ0shi/trustline<br>Live page: prafullj0shi.github.io/trustline<br>Contract: &lt;13262,0&gt; on testnet.ccdscan.io<br>Badge: JyP9YNvJ2ZBoVtrc28XGZ",
+   "body_size": 36,
+   "captions": [
+    [
+     "Everything here runs on Concordium testnet. No real funds were used.",
+     7
+    ]
+   ]
+  }
+ ]
+}

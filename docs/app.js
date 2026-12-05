@@ -22,7 +22,7 @@ async function attempts() {
   document.getElementById('attempts').innerHTML = rows.join('');
   const p = run.pass;
   document.getElementById('a-sum').textContent =
-    `Predictions matched the chain on ${p.predictions} payment and policy calls. Contract balance ${ccd(run.startedWith)} → ${ccd(run.endedWith)} CCD; vendor received ${ccd(run.vendorReceived)} CCD. All four preregistered pass lines met.`;
+    `The agent predicted the outcome correctly on ${p.predictions} preregistered attempts. Contract balance ${ccd(run.startedWith)} → ${ccd(run.endedWith)} CCD; vendor received ${ccd(run.vendorReceived)} CCD. All four preregistered pass lines met.`;
 }
 
 function u64(h, o) { let v = 0n; for (let i = 7; i >= 0; i--) v = (v << 8n) | BigInt(parseInt(h.substr((o + i) * 2, 2), 16)); return v; }

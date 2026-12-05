@@ -13,5 +13,5 @@ Last update: 2026-12-05 (IST).
 | Agent Registry token 1774, badge valid | done |
 | Live page | done |
 | Evidence, contract, mainnet docs | done |
-| Walkthrough video and slides | in progress |
+| Walkthrough video (160 s, captioned) and slides PDF | done (video not uploaded yet) |
 | Encode submission | not submitted (owner submits) |
