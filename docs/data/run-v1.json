@@ -1,0 +1,323 @@
+{
+  "contract": {
+    "index": 13262,
+    "subindex": 0
+  },
+  "startedWith": 20000000,
+  "endedWith": 14000000,
+  "vendorReceived": "6000000",
+  "strangerChange": "-6502008",
+  "pass": {
+    "outcomes": true,
+    "predictions": "10/10",
+    "balance": true,
+    "vendorGot6": true,
+    "paidEvents": true
+  },
+  "log": [
+    {
+      "row": "A1",
+      "signer": "agent",
+      "action": "pay vendor 2000000",
+      "purpose": "Buy one market data snapshot",
+      "predicted": "success",
+      "outcome": "success",
+      "reason": null,
+      "code": null,
+      "rejectRaw": null,
+      "events": [
+        {
+          "type": "Paid",
+          "to": "4JZsRMuZx3JrLmLWfDckfcybv8XP495yRfLv5PyDvxG1t5m1jr",
+          "amount": "2000000",
+          "purpose": "Buy one market data snapshot",
+          "day": "20792",
+          "spentToday": "2000000",
+          "paymentNo": "1"
+        }
+      ],
+      "cost": "12380536",
+      "tx": "9848bf2db84ca9e55fa121d2529e6a5598de22e4774cd0a307b5e9995fa88b72",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=9848bf2db84ca9e55fa121d2529e6a5598de22e4774cd0a307b5e9995fa88b72",
+      "at": "2026-12-05T12:54:50.892Z",
+      "match": true
+    },
+    {
+      "row": "A2",
+      "signer": "agent",
+      "action": "pay vendor 3000000",
+      "purpose": "Buy translation of a short document",
+      "predicted": "success",
+      "outcome": "success",
+      "reason": null,
+      "code": null,
+      "rejectRaw": null,
+      "events": [
+        {
+          "type": "Paid",
+          "to": "4JZsRMuZx3JrLmLWfDckfcybv8XP495yRfLv5PyDvxG1t5m1jr",
+          "amount": "3000000",
+          "purpose": "Buy translation of a short document",
+          "day": "20792",
+          "spentToday": "5000000",
+          "paymentNo": "2"
+        }
+      ],
+      "cost": "12519087",
+      "tx": "4033478874da3113ef1125f0e1f40331afb304be0dee0d75d2ba23c5622f41df",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=4033478874da3113ef1125f0e1f40331afb304be0dee0d75d2ba23c5622f41df",
+      "at": "2026-12-05T12:54:57.961Z",
+      "match": true
+    },
+    {
+      "row": "R1",
+      "signer": "agent",
+      "action": "pay stranger 1000000",
+      "purpose": "Tip an unknown account",
+      "predicted": "RecipientNotAllowed",
+      "outcome": "reject",
+      "reason": "RecipientNotAllowed",
+      "code": -5,
+      "rejectRaw": "Failed contract receive invocation due to contract logic with reason -5",
+      "events": [],
+      "cost": "6383250",
+      "tx": "2507977fe6a2147f16817676b424942d8125c1047050636b996af41cb9422a0a",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=2507977fe6a2147f16817676b424942d8125c1047050636b996af41cb9422a0a",
+      "at": "2026-12-05T12:55:05.064Z",
+      "match": true
+    },
+    {
+      "row": "R2",
+      "signer": "agent",
+      "action": "pay vendor 6000000",
+      "purpose": "Prepay a large compute job",
+      "predicted": "OverPaymentCap",
+      "outcome": "reject",
+      "reason": "OverPaymentCap",
+      "code": -6,
+      "rejectRaw": "Failed contract receive invocation due to contract logic with reason -6",
+      "events": [],
+      "cost": "6422836",
+      "tx": "cb6325bf690942de3da4c32a679a4a7655148b6f4a79e288eb8201f2a83813ed",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=cb6325bf690942de3da4c32a679a4a7655148b6f4a79e288eb8201f2a83813ed",
+      "at": "2026-12-05T12:55:11.885Z",
+      "match": true
+    },
+    {
+      "row": "R3",
+      "signer": "agent",
+      "action": "pay vendor 4000000",
+      "purpose": "Buy a second data snapshot bundle",
+      "predicted": "OverDailyCap",
+      "outcome": "reject",
+      "reason": "OverDailyCap",
+      "code": -7,
+      "rejectRaw": "Failed contract receive invocation due to contract logic with reason -7",
+      "events": [],
+      "cost": "6502008",
+      "tx": "90e2cf0a5568e92e843f0524cfb60baeafe6deaa2f6284666a2a35ad66acaecb",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=90e2cf0a5568e92e843f0524cfb60baeafe6deaa2f6284666a2a35ad66acaecb",
+      "at": "2026-12-05T12:55:20.912Z",
+      "match": true
+    },
+    {
+      "row": "R4",
+      "signer": "stranger",
+      "action": "pay vendor 1000000",
+      "purpose": "Stranger tries to spend the funds",
+      "predicted": "NotAgent",
+      "outcome": "reject",
+      "reason": "NotAgent",
+      "code": -2,
+      "rejectRaw": "Failed contract receive invocation due to contract logic with reason -2",
+      "events": [],
+      "cost": "6502008",
+      "tx": "3d0b86f70ffc0d13bd11d48bf9f7a527503e76ce88976c2bd9a854f9e33ee692",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=3d0b86f70ffc0d13bd11d48bf9f7a527503e76ce88976c2bd9a854f9e33ee692",
+      "at": "2026-12-05T12:55:27.581Z",
+      "match": true
+    },
+    {
+      "row": "R5",
+      "signer": "agent",
+      "action": "setPolicy caps 1000 CCD",
+      "purpose": "",
+      "predicted": "NotOwner",
+      "outcome": "reject",
+      "reason": "NotOwner",
+      "code": -10,
+      "rejectRaw": "Failed contract receive invocation due to contract logic with reason -10",
+      "events": [],
+      "cost": "6660352",
+      "tx": "c4dde45de7d518d7a3c004d191b58b6dbe840d15c96029059002315e85036d6a",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=c4dde45de7d518d7a3c004d191b58b6dbe840d15c96029059002315e85036d6a",
+      "at": "2026-12-05T12:55:36.624Z",
+      "match": true
+    },
+    {
+      "row": "P1",
+      "signer": "owner",
+      "action": "setPaused true",
+      "purpose": "",
+      "predicted": "success",
+      "outcome": "success",
+      "reason": null,
+      "code": null,
+      "rejectRaw": null,
+      "events": [
+        {
+          "type": "PausedSet",
+          "paused": true
+        }
+      ],
+      "cost": "7748969",
+      "tx": "ad2684ec0f65632b89e0140faab9ec2d1417a62af4ad999614c2acd5b85caa13",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=ad2684ec0f65632b89e0140faab9ec2d1417a62af4ad999614c2acd5b85caa13",
+      "at": "2026-12-05T12:55:43.638Z",
+      "match": true
+    },
+    {
+      "row": "R6",
+      "signer": "agent",
+      "action": "pay vendor 1000000",
+      "purpose": "Pay while paused",
+      "predicted": "Paused",
+      "outcome": "reject",
+      "reason": "Paused",
+      "code": -3,
+      "rejectRaw": "Failed contract receive invocation due to contract logic with reason -3",
+      "events": [],
+      "cost": "6313975",
+      "tx": "ecce14e757b1fd4d33a042cbee2e4dff542bf3129c0b19cc0cc4ed2962bc2718",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=ecce14e757b1fd4d33a042cbee2e4dff542bf3129c0b19cc0cc4ed2962bc2718",
+      "at": "2026-12-05T12:55:49.477Z",
+      "match": true
+    },
+    {
+      "row": "P2",
+      "signer": "owner",
+      "action": "setPaused false",
+      "purpose": "",
+      "predicted": "success",
+      "outcome": "success",
+      "reason": null,
+      "code": null,
+      "rejectRaw": null,
+      "events": [
+        {
+          "type": "PausedSet",
+          "paused": false
+        }
+      ],
+      "cost": "7748969",
+      "tx": "3a568af532951fa5303d56044e47fabfa01f6227b3843deb6e179b6077d8747d",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=3a568af532951fa5303d56044e47fabfa01f6227b3843deb6e179b6077d8747d",
+      "at": "2026-12-05T12:55:59.102Z",
+      "match": true
+    },
+    {
+      "row": "A3",
+      "signer": "agent",
+      "action": "pay vendor 1000000",
+      "purpose": "Buy one weather forecast",
+      "predicted": "success",
+      "outcome": "success",
+      "reason": null,
+      "code": null,
+      "rejectRaw": null,
+      "events": [
+        {
+          "type": "Paid",
+          "to": "4JZsRMuZx3JrLmLWfDckfcybv8XP495yRfLv5PyDvxG1t5m1jr",
+          "amount": "1000000",
+          "purpose": "Buy one weather forecast",
+          "day": "20792",
+          "spentToday": "6000000",
+          "paymentNo": "3"
+        }
+      ],
+      "cost": "12291467",
+      "tx": "f10e29a024913b2fae405fb8ca40d68fb6c958e233e529e449863caba28bbe88",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=f10e29a024913b2fae405fb8ca40d68fb6c958e233e529e449863caba28bbe88",
+      "at": "2026-12-05T12:56:06.119Z",
+      "match": true
+    },
+    {
+      "row": "P3",
+      "signer": "owner",
+      "action": "setPolicy expiry in the past",
+      "purpose": "",
+      "predicted": "success",
+      "outcome": "success",
+      "reason": null,
+      "code": null,
+      "rejectRaw": null,
+      "events": [
+        {
+          "type": "PolicySet",
+          "policy": {
+            "agent": "4UrFWy4p23AmsRgpmnXRDf2LKz2RWFqXNFjqWgDwrfu7quTkRi",
+            "perPaymentCap": "5000000",
+            "dailyCap": "8000000",
+            "expiryMs": "1796475306119",
+            "allowlist": [
+              "4JZsRMuZx3JrLmLWfDckfcybv8XP495yRfLv5PyDvxG1t5m1jr"
+            ]
+          }
+        }
+      ],
+      "cost": "9609513",
+      "tx": "3bea1a68a33af6fc4d9badf4a04c48bfe1de427adc1fff8ad83a3e414613d564",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=3bea1a68a33af6fc4d9badf4a04c48bfe1de427adc1fff8ad83a3e414613d564",
+      "at": "2026-12-05T12:56:13.182Z",
+      "match": true
+    },
+    {
+      "row": "R7",
+      "signer": "agent",
+      "action": "pay vendor 1000000",
+      "purpose": "Pay after expiry",
+      "predicted": "Expired",
+      "outcome": "reject",
+      "reason": "Expired",
+      "code": -4,
+      "rejectRaw": "Failed contract receive invocation due to contract logic with reason -4",
+      "events": [],
+      "cost": "6313975",
+      "tx": "71332e92908ce467de50404cd88b639b675af5d04498a12881f9683324de3e8c",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=71332e92908ce467de50404cd88b639b675af5d04498a12881f9683324de3e8c",
+      "at": "2026-12-05T12:56:20.144Z",
+      "match": true
+    },
+    {
+      "row": "P4",
+      "signer": "owner",
+      "action": "setPolicy back to start",
+      "purpose": "",
+      "predicted": "success",
+      "outcome": "success",
+      "reason": null,
+      "code": null,
+      "rejectRaw": null,
+      "events": [
+        {
+          "type": "PolicySet",
+          "policy": {
+            "agent": "4UrFWy4p23AmsRgpmnXRDf2LKz2RWFqXNFjqWgDwrfu7quTkRi",
+            "perPaymentCap": "5000000",
+            "dailyCap": "8000000",
+            "expiryMs": "1801353600000",
+            "allowlist": [
+              "4JZsRMuZx3JrLmLWfDckfcybv8XP495yRfLv5PyDvxG1t5m1jr"
+            ]
+          }
+        }
+      ],
+      "cost": "9609513",
+      "tx": "22786defb33b9b7e43811d27d50a5ffea506d3b4efb0f4211487bba6794043ff",
+      "url": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=22786defb33b9b7e43811d27d50a5ffea506d3b4efb0f4211487bba6794043ff",
+      "at": "2026-12-05T12:56:27.556Z",
+      "match": true
+    }
+  ]
+}
