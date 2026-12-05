@@ -1,0 +1,21 @@
+{
+  "name": "trustline",
+  "version": "0.1.0",
+  "description": "Owner-set spending limits for an AI agent, enforced by a Concordium smart contract.",
+  "type": "module",
+  "bin": {
+    "trustline": "bin/trustline.js"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Prafull Joshi <prafulljoshi92@gmail.com>",
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@grpc/grpc-js": "^1.14.7"
+  }
+}
