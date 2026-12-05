@@ -1,0 +1,42 @@
+{
+  "network": "testnet",
+  "moduleRef": "0c992a365ab4df5d2d6003ff90285452900e559dbb461f18e9642f150d4851c1",
+  "accounts": {
+    "owner": "3EP8XPnh3XuiYyLDoz1rYy52QbfZt9AMABPo1Dx9kTGVCSeGNi",
+    "agent": "4UrFWy4p23AmsRgpmnXRDf2LKz2RWFqXNFjqWgDwrfu7quTkRi",
+    "vendor": "4JZsRMuZx3JrLmLWfDckfcybv8XP495yRfLv5PyDvxG1t5m1jr",
+    "stranger": "3rLHRh3qX7cdrc3bKnYPnGNPVGtPLLQwZpDJ5UwteX6g1bUQU8"
+  },
+  "deployTx": "427145e5afde5559c5d0a70f662aec28a56744c3ddb1d6dfff5c1738e6720bfa",
+  "deployOutcome": "success",
+  "initTx": "266354f5b27dbe96634745904b1f6e85a09e4f6292b1b92558868f1443a8c923",
+  "initOutcome": "success",
+  "contract": {
+    "index": 13262,
+    "subindex": 0
+  },
+  "initSummary": {
+    "outcome": "success",
+    "cost": "11865008",
+    "block": "2361db0279259bf5cdd2148a35aee04548d9b43fbaee0e3dd8c4fc7070c95b67",
+    "events": [
+      {
+        "type": "PolicySet",
+        "policy": {
+          "agent": "4UrFWy4p23AmsRgpmnXRDf2LKz2RWFqXNFjqWgDwrfu7quTkRi",
+          "perPaymentCap": "5000000",
+          "dailyCap": "8000000",
+          "expiryMs": "1801353600000",
+          "allowlist": [
+            "4JZsRMuZx3JrLmLWfDckfcybv8XP495yRfLv5PyDvxG1t5m1jr"
+          ]
+        }
+      },
+      {
+        "type": "Deposited",
+        "amount": "20000000"
+      }
+    ]
+  },
+  "contractUrl": "https://testnet.ccdscan.io/?dcount=1&dentity=contract&dcontractAddressIndex=13262&dcontractAddressSubIndex=0"
+}
