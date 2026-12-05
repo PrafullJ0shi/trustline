@@ -1,0 +1,89 @@
+{
+  "name": "trustline agent",
+  "description": "A payment agent that can only spend through an owner-set policy contract on Concordium. Limits (per-payment cap, daily cap, allowlist, expiry) are enforced on chain by ccd:4221332d34e1694168c2a0c0b3fd0f27:13262.0.",
+  "url": "https://prafullj0shi.github.io/trustline/agent-card.json",
+  "version": "0.1.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "pay-within-policy",
+      "name": "Pay within policy",
+      "description": "Pays allowlisted recipients through the trustline_policy contract; refuses anything outside the policy.",
+      "tags": [
+        "payments",
+        "policy",
+        "concordium"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge \u2014 on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9YNvJ2ZBoVtrc28XGZ",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3EP8XPnh3XuiYyLDoz1rYy52QbfZt9AMABPo1Dx9kTGVCSeGNi"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4UrFWy4p23AmsRgpmnXRDf2LKz2RWFqXNFjqWgDwrfu7quTkRi",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9YNvJ2ZBoVtrc28XGZ",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      },
+      {
+        "uri": "https://github.com/PrafullJ0shi/trustline/blob/main/docs/EXTENSION.md",
+        "description": "Spending policy enforced on chain by a trustline_policy contract. The agent can only pay through it.",
+        "required": false,
+        "params": {
+          "policyContract": "ccd:4221332d34e1694168c2a0c0b3fd0f27:13262.0",
+          "moduleRef": "0c992a365ab4df5d2d6003ff90285452900e559dbb461f18e9642f150d4851c1",
+          "payEntrypoint": "trustline_policy.pay",
+          "viewEntrypoint": "trustline_policy.view",
+          "rules": [
+            "caller is the agent account",
+            "not paused",
+            "not expired",
+            "recipient on allowlist",
+            "amount <= per-payment cap",
+            "today's total <= daily cap"
+          ],
+          "registryMetadataKey": "trustlinePolicy"
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "Prafull Joshi",
+    "url": "https://github.com/PrafullJ0shi/trustline"
+  },
+  "documentationUrl": "https://github.com/PrafullJ0shi/trustline",
+  "registrations": [
+    {
+      "agentId": 1774,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

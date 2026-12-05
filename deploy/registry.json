@@ -1,0 +1,22 @@
+{
+  "registerTx": "5a176e27a0a047dd6d65aa042c6bfb7e9f43c2a9680d69227a3868154b2d81ed",
+  "registerOutcome": "success",
+  "tokenIdHex": "ee06000000000000",
+  "tokenId": 1774,
+  "events": [
+    "fe08ee06000000000000010025c6d139e9f79b6f0ffee51ce42425ba5a6d53c579988b07cf4a4a43fe8490f1",
+    "f008ee0600000000000025c6d139e9f79b6f0ffee51ce42425ba5a6d53c579988b07cf4a4a43fe8490f10000005c0c4846a2010000",
+    "f508ee060000000000000125c6d139e9f79b6f0ffee51ce42425ba5a6d53c579988b07cf4a4a43fe8490f15c0c4846a2010000"
+  ],
+  "cardBuild": {
+    "keys": [
+      "network",
+      "agent_card_json",
+      "metadata_hash_hex",
+      "token_address",
+      "agent_uri",
+      "owner_account",
+      "notes"
+    ]
+  }
+}
